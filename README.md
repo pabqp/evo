@@ -37,7 +37,7 @@ Se abrirá automáticamente tu navegador predeterminado en **http://127.0.0.1:80
 
 ### Opción 2: Desde la terminal
 ```bash
-cd "C:\Users\joker\.gemini\antigravity\scratch\ai_desktop_assistant"
+cd evo
 python main.py
 ```
 
