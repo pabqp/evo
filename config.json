@@ -1,0 +1,300 @@
+{
+  "app": {
+    "title": "Evo AI — Desktop Assistant",
+    "version": "2.0",
+    "language": "es",
+    "ui_theme": "silo-dark",
+    "desktop_gui": {
+      "theme": "dark",
+      "window_width": 860,
+      "window_height": 650,
+      "accent_color": "#3B82F6",
+      "bg_card": "#1E222A"
+    }
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "https_port": 8443,
+    "auto_open_browser": true,
+    "ssl_cert_file": "web/certs/cert.pem",
+    "ssl_key_file": "web/certs/key.pem",
+    "templates_dir": "web/templates"
+  },
+  "api_providers": {
+    "openrouter": {
+      "api_key": "",
+      "base_url": "https://openrouter.ai/api/v1",
+      "timeout_sec": 20.0,
+      "max_retries": 0
+    },
+    "google_ai": {
+      "api_key": "",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "timeout_sec": 20.0,
+      "max_retries": 0
+    },
+    "zenith": {
+      "access_token": "",
+      "base_url": "https://todo-21.base44.app/api",
+      "cache_ttl_sec": 45.0,
+      "entities": [
+        "Task",
+        "Project",
+        "Category",
+        "Subject",
+        "ScheduleSlot",
+        "Routine",
+        "Exam",
+        "Note",
+        "FocusSession",
+        "UserStats",
+        "PlanningSpace",
+        "PlanningItem",
+        "PlanningConnection"
+      ]
+    }
+  },
+  "ai_models": {
+    "default_model": "google-ai/gemini-3.5-flash-lite",
+    "openrouter_fallback_model": "openai/gpt-4o-mini",
+    "discovery_cache_ttl_sec": 300.0,
+    "profiles": [
+      {
+        "id": "google-ai/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash Lite",
+        "provider": "Google AI",
+        "glyph": "◆",
+        "role_hint": "Velocidad y síntesis estructurada",
+        "strengths": "Respuestas ágiles, orden lógico y ejecución precisa de instrucciones"
+      },
+      {
+        "id": "google-ai/gemini-3-flash-preview",
+        "name": "Gemini 3 Flash Preview",
+        "provider": "Google AI",
+        "glyph": "◈",
+        "role_hint": "Razonamiento profundo y análisis",
+        "strengths": "Argumentación sólida, descomposición compleja y contraste de hipótesis"
+      },
+      {
+        "id": "google-ai/gemini-3.1-flash-lite",
+        "name": "Gemini 3.1 Flash Lite",
+        "provider": "Google AI",
+        "glyph": "◇",
+        "role_hint": "Equilibrio técnico y estabilidad",
+        "strengths": "Precisión factual, claridad expositiva y baja latencia"
+      },
+      {
+        "id": "google-ai/gemini-3.1-flash-lite-preview",
+        "name": "Gemini 3.1 Lite Preview",
+        "provider": "Google AI",
+        "glyph": "▪",
+        "role_hint": "Versión experimental ágil",
+        "strengths": "Enfoque fresco, síntesis concisa y detección rápida de matices"
+      },
+      {
+        "id": "google-ai/gemini-flash-lite-latest",
+        "name": "Gemini Flash-Lite Latest",
+        "provider": "Google AI",
+        "glyph": "▸",
+        "role_hint": "Canal continuo de alta respuesta",
+        "strengths": "Refutación directa, visión pragmática y síntesis limpia"
+      },
+      {
+        "id": "google-ai/gemma-4-26b-a4b-it",
+        "name": "Gemma 4 26B A4B",
+        "provider": "Google AI",
+        "glyph": "◎",
+        "role_hint": "Modelo abierto Google con traza lógica",
+        "strengths": "Razonamiento paso a paso, análisis conceptual y estilo analítico"
+      },
+      {
+        "id": "google-ai/gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics ER 2",
+        "provider": "Google AI",
+        "glyph": "⊞",
+        "role_hint": "Razonamiento espacial y sistemas físicos",
+        "strengths": "Modelado causal, restricciones prácticas, ingeniería y mundo real"
+      },
+      {
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "name": "Nemotron 3 Ultra 550B",
+        "provider": "OpenRouter (Gratis)",
+        "glyph": "△",
+        "role_hint": "Modelo MoE de gran escala",
+        "strengths": "Profundidad conceptual, visión estratégica y defensa rigurosa de posturas"
+      },
+      {
+        "id": "nvidia/nemotron-3.5-super-vl:free",
+        "name": "Nemotron 3.5 Super",
+        "provider": "OpenRouter (Gratis)",
+        "glyph": "▽",
+        "role_hint": "Crítica estructurada y análisis amplio",
+        "strengths": "Detección de falacias, contraejemplos y argumentación persuasiva"
+      },
+      {
+        "id": "nvidia/nemotron-3.5-lightning:free",
+        "name": "Nemotron 3.5 Lightning",
+        "provider": "OpenRouter (Gratis)",
+        "glyph": "⚡",
+        "role_hint": "Razonamiento veloz y réplicas directas",
+        "strengths": "Contraataques rápidos, preguntas incisivas y defensa concisa"
+      },
+      {
+        "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "name": "Nemotron 3 Nano 30B Reasoning",
+        "provider": "OpenRouter (Gratis)",
+        "glyph": "◫",
+        "role_hint": "Razonador compacto dedicado",
+        "strengths": "Consistencia lógica interna y evaluación paso a paso"
+      },
+      {
+        "id": "recursive/flint-v1.0:free",
+        "name": "Recursive Flint v1.0",
+        "provider": "OpenRouter (Gratis)",
+        "glyph": "▣",
+        "role_hint": "Refinamiento iterativo de argumentos",
+        "strengths": "Auto-revisión crítica y articulación cuidadosa de objeciones"
+      },
+      {
+        "id": "liquid/lfm-3-1.7b:free",
+        "name": "Liquid LFM-3 1.7B",
+        "provider": "OpenRouter (Gratis)",
+        "glyph": "○",
+        "role_hint": "Modelo ligero ultra rápido",
+        "strengths": "Síntesis breve, preguntas puntuales y agilidad de réplica"
+      },
+      {
+        "id": "openrouter/free",
+        "name": "OpenRouter Free Router",
+        "provider": "OpenRouter (Gratis)",
+        "glyph": "∞",
+        "role_hint": "Enrutador inteligente gratuito",
+        "strengths": "Selecciona dinámicamente el modelo gratuito óptimo disponible"
+      }
+    ]
+  },
+  "paths": {
+    "data_dir": "data",
+    "routines_file": "data/routines.json",
+    "clipboard_vault_file": "data/clipboard_vault.json",
+    "focus_sessions_file": "data/focus_sessions.json",
+    "notes_folder_name": "Asistente_Notas",
+    "todo_file_name": "Asistente_Tareas.json",
+    "screenshots_subpath": "Pictures/Screenshots"
+  },
+  "suites": {
+    "default_city": "Madrid",
+    "catalog_cache_ttl_sec": 300.0,
+    "vision": {
+      "timeout_sec": 25.0,
+      "max_image_edge": 1600,
+      "capture_max_edge": 1920,
+      "jpeg_quality": 86,
+      "max_tokens": 1400,
+      "preferred_models": [
+        "google-ai/gemini-flash-lite-latest",
+        "google-ai/gemini-3.5-flash-lite",
+        "google-ai/gemini-3.1-flash-lite",
+        "google-ai/gemini-3-flash-preview",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ]
+    },
+    "council": {
+      "default_seats": [
+        {
+          "id": "gemini-analyst",
+          "model": "google-ai/gemini-3.5-flash-lite",
+          "label": "Gemini 3.5",
+          "role": "Arquitecto Analítico",
+          "icon": "◆",
+          "system": "Eres el Arquitecto Analítico. Estructura tu respuesta con precisión lógica, datos claros y enfoque práctico en español (máximo 180 palabras)."
+        },
+        {
+          "id": "gemini-strategist",
+          "model": "google-ai/gemini-flash-lite-latest",
+          "label": "Gemini Latest",
+          "role": "Estratega Práctico",
+          "icon": "◈",
+          "system": "Eres el Estratega Práctico. Detecta pasos accionables, casos límite y rigor técnico o argumental en español (máximo 180 palabras)."
+        },
+        {
+          "id": "nemotron-super",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "label": "Nemotron 3.5",
+          "role": "Comunicador Didáctico",
+          "icon": "◇",
+          "system": "Eres el Comunicador Didáctico. Explica la cuestión con ejemplos memorables, claridad y enfoque humano en español (máximo 180 palabras)."
+        },
+        {
+          "id": "nemotron-challenger",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "Nemotron 550B",
+          "role": "Abogado del Diablo",
+          "icon": "△",
+          "system": "Eres el Abogado del Diablo. Cuestiona supuestos obvios, plantea objeciones inteligentes y perspectivas alternativas en español (máximo 180 palabras)."
+        }
+      ]
+    },
+    "debate": {
+      "default_length": "amplia",
+      "default_style": "parlamentario",
+      "max_export_cache": 12,
+      "low_priority_spanish": [
+        "google-ai/gemini-robotics-er-2-preview",
+        "liquid/lfm-3-1.7b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "recursive/flint-v1.0:free"
+      ],
+      "backup_pool": [
+        "google-ai/gemini-3.5-flash-lite",
+        "google-ai/gemini-3-flash-preview",
+        "google-ai/gemini-flash-lite-latest",
+        "google-ai/gemini-3.1-flash-lite",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "length_specs": {
+        "estandar": {
+          "label": "Estándar",
+          "guide": "Desarrolla 2-3 párrafos claros y bien rematados (~200-270 palabras orientativas). NUNCA cuentes palabras ni dejes frases sin terminar.",
+          "max_tokens": 2400
+        },
+        "amplia": {
+          "label": "Amplia",
+          "guide": "Desarrolla una intervención amplia, profunda y completa en 3-5 párrafos (~300-440 palabras orientativas). Tienes espacio amplio: argumenta con todo detalle, desarrolla ejemplos y concluye siempre con una frase final cerrada. NUNCA cuentes palabras.",
+          "max_tokens": 3400
+        },
+        "profunda": {
+          "label": "Profunda",
+          "guide": "Desarrolla un alegato exhaustivo de máxima profundidad en 4-6 párrafos (~460-650 palabras orientativas), cubriendo mecanismos causales, evidencia y refutación completa sin recortar ninguna idea. NUNCA cuentes palabras y concluye siempre el texto.",
+          "max_tokens": 4600
+        }
+      },
+      "style_specs": {
+        "parlamentario": {
+          "label": "Parlamentario Riguroso",
+          "desc": "Equilibrio entre lógica formal, casos reales verificables y contrainterrogatorio directo."
+        },
+        "combate": {
+          "label": "Combate Dialéctico",
+          "desc": "Presión dialéctica máxima: caza implacable de falacias, contradicciones y refutación frontal sin concesiones."
+        },
+        "academico": {
+          "label": "Simposio Académico",
+          "desc": "Rigor teórico y empírico, análisis metodológico, matices estructurales y contraste de causalidad."
+        },
+        "ejecutivo": {
+          "label": "Comité Ejecutivo",
+          "desc": "Enfoque pragmático de decisión: viabilidad operativa, impacto económico, riesgos de ejecución y precedentes reales."
+        }
+      }
+    },
+    "music": {
+      "default_visualizer": "vinyl",
+      "state_poll_ms": 2200,
+      "peak_poll_ms": 140,
+      "thumb_cache_max": 24,
+      "smtc_wait_iters": 15
+    }
+  }
+}
