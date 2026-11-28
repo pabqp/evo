@@ -70,6 +70,14 @@ python main.py
 
 ---
 
+<img width="1919" height="926" alt="image" src="https://github.com/user-attachments/assets/7d397892-ecfe-4ecf-b666-fad1152ee674" />
+
+<img width="1919" height="925" alt="image" src="https://github.com/user-attachments/assets/6d458913-78a0-4def-8d14-ecc25cc3b4d8" />
+
+<img width="1919" height="927" alt="image" src="https://github.com/user-attachments/assets/f4058c0a-01ae-44cd-b03c-f4d6463773d7" />
+
+---
+
 ## 📋 Catálogo Completo (281 Acciones Reales en 34 Categorías)
 
 El asistente cuenta con **164 funciones registradas** divididas en 18 categorías especializadas:
